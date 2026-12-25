@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>推理资讯周报_2026-12-25</title>
+<style>
+  :root {
+    --bg: #08111f;
+    --bg-soft: #111f35;
+    --panel: rgba(12, 21, 37, 0.72);
+    --panel-strong: rgba(9, 17, 30, 0.9);
+    --line: rgba(143, 175, 214, 0.18);
+    --ink: #edf4ff;
+    --muted: #8fa5c4;
+    --accent: #61d0ff;
+    --accent-2: #7df0c8;
+    --accent-3: #ffc857;
+    --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, rgba(97, 208, 255, 0.2), transparent 24%),
+      radial-gradient(circle at 85% 12%, rgba(125, 240, 200, 0.14), transparent 20%),
+      radial-gradient(circle at 50% 100%, rgba(255, 200, 87, 0.08), transparent 28%),
+      linear-gradient(160deg, #050b14 0%, #08111f 45%, #0f1c31 100%);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Microsoft YaHei", serif;
+    line-height: 1.75;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.5), transparent 85%);
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .page {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 28px 0 72px;
+  }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px;
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background:
+      linear-gradient(135deg, rgba(97, 208, 255, 0.1), transparent 42%),
+      linear-gradient(135deg, rgba(255, 200, 87, 0.1), transparent 65%),
+      var(--panel-strong);
+    box-shadow: var(--shadow);
+    isolation: isolate;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    right: -80px;
+    top: -110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(97, 208, 255, 0.28), transparent 68%);
+    filter: blur(10px);
+    z-index: -1;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(125, 240, 200, 0.22);
+    background: rgba(125, 240, 200, 0.08);
+    color: var(--accent-2);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+    gap: 28px;
+    align-items: end;
+    margin-top: 22px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    line-height: 0.98;
+    letter-spacing: 0.02em;
+  }
+  .hero-copy {
+    max-width: 760px;
+  }
+  .hero-side {
+    display: grid;
+    gap: 14px;
+  }
+  .hero-card {
+    padding: 18px 18px 16px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(14px);
+  }
+  .hero-label {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .hero-value {
+    margin-top: 8px;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .stack {
+    display: grid;
+    gap: 22px;
+    margin-top: 24px;
+  }
+  .section {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    color: var(--ink);
+  }
+  .section-note {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .book-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .book-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(143, 175, 214, 0.14);
+    background:
+      linear-gradient(135deg, rgba(97, 208, 255, 0.06), transparent 48%),
+      rgba(255, 255, 255, 0.03);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .book-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(97, 208, 255, 0.32);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+  }
+  .rank {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 0.8rem;
+    color: rgba(237, 244, 255, 0.34);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cover {
+    width: 120px;
+    height: 168px;
+    object-fit: cover;
+    border-radius: 18px;
+    background:
+      linear-gradient(145deg, rgba(97, 208, 255, 0.16), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .cover-fallback {
+    display: flex;
+    align-items: end;
+    justify-content: start;
+    padding: 14px;
+    color: rgba(237, 244, 255, 0.8);
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .book-title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 0;
+    font-size: 1.32rem;
+    line-height: 1.2;
+  }
+  .book-title a:hover,
+  .rss-title a:hover,
+  .mini-title a:hover {
+    color: var(--accent);
+  }
+  .subtitle {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .meta-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(143, 175, 214, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(125, 240, 200, 0.12);
+    border: 1px solid rgba(125, 240, 200, 0.24);
+    color: var(--accent-2);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .summary,
+  .reason {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1px solid rgba(97, 208, 255, 0.14);
+    background: rgba(97, 208, 255, 0.06);
+    color: #dce9ff;
+    font-size: 0.95rem;
+  }
+  .list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .mini-card, .rss-card {
+    padding: 16px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(143, 175, 214, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .mini-title, .rss-title {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .mini-meta, .rss-meta {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .empty {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.03);
+    color: var(--muted);
+  }
+  .closing {
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+    border-radius: 26px;
+    border: 1px solid rgba(125, 240, 200, 0.18);
+    background:
+      linear-gradient(135deg, rgba(125, 240, 200, 0.08), transparent 45%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+  }
+  .closing-label {
+    color: var(--accent-2);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .closing-text {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+  footer {
+    padding-top: 10px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+  #busuanzi_container_page_pv,
+  #busuanzi_container_site_pv {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(143, 175, 214, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.82rem;
+  }
+  #busuanzi_value_page_pv,
+  #busuanzi_value_site_pv {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  @media (max-width: 900px) {
+    .hero-grid,
+    .list-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .page {
+      width: min(100% - 20px, 1180px);
+      padding: 14px 0 40px;
+    }
+    .hero,
+    .section {
+      padding: 18px;
+      border-radius: 22px;
+    }
+    .book-card {
+      grid-template-columns: 1fr;
+      padding: 18px;
+    }
+    .cover {
+      width: 100%;
+      max-width: 180px;
+      height: 220px;
+    }
+    .rank {
+      position: static;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Mystery Weekly Digest</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>推理资讯周报_2026-12-25</h1>
+        </div>
+        <div class="hero-side">
+          <div class="hero-card">
+            <div class="hero-label">本期新书</div>
+            <div class="hero-value">7</div>
+            <div class="hero-sub">生成时间：2026-12-25 08:56:28</div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-label">本期资讯</div>
+            <div class="hero-value">8</div>
+            <div class="hero-sub">自动整理后的最终展示结果</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="section">
+        <div class="section-head">
+          <h2>本周精选新书</h2>
+          <div class="section-note">共 7 本</div>
+        </div>
+        <div class="book-grid">
+          <article class="book-card">
+            <div class="rank">No.01</div>
+            <img class="cover" src="../assets/covers/38374438.jpg" alt="《兔子如履薄冰》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/38374438/" target="_blank" rel="noopener noreferrer">兔子如履薄冰</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">[日] 贵志祐介</span>
+                <span class="meta-chip">新星出版社</span>
+                <span class="meta-chip">2026年12月</span>
+                <span class="meta-chip">8.0（91人评价）</span>
+                <span class="meta-chip">综合分 147.64</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>贵志祐介社会派法庭推理，揭露现代司法与人性困境，推理奖得主新作。</div><div class="summary">【编辑推荐】
+★ 日本恐怖小说大奖、推理作家协会奖、SF大奖得主
+不容错过的社会派法庭推理
+★ 比坠入黑暗更可怕的，是明知脚踩薄冰，却还要继续向前
+揭露现代...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.02</div>
+            <img class="cover" src="../assets/covers/38494106.jpg" alt="《第一步，把理智切碎》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/38494106/" target="_blank" rel="noopener noreferrer">第一步，把理智切碎</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">[日] 浅仓秋成</span>
+                <span class="meta-chip">新星出版社</span>
+                <span class="meta-chip">2026年10月</span>
+                <span class="meta-chip">7.3（278人评价）</span>
+                <span class="meta-chip">综合分 136.06</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>浅仓秋成荒诞短篇集，以五个步骤解析人性疯狂，悬疑趣味并存。</div><div class="summary">◎《六个说谎的大学生》作者浅仓秋成荒诞短篇集，解析每个人都逃不开的人生命题。
+◎五个步骤，烹制人性，品味疯狂。忍着焦煳味道，翻炒日常生活。
+◎世间仍有无数未...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.03</div>
+            <img class="cover" src="../assets/covers/38490281.jpg" alt="《诡计总导演》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/38490281/" target="_blank" rel="noopener noreferrer">诡计总导演</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">[日] 片冈翔</span>
+                <span class="meta-chip">新星出版社</span>
+                <span class="meta-chip">2026年10月</span>
+                <span class="meta-chip">6.7（207人评价）</span>
+                <span class="meta-chip">综合分 127.58</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>漫才风本格推理续作，诡计与电影现实交织，2026年出版</div><div class="summary">◎搞笑无厘头，电波系漫才推理，不按常理出牌的王道本格！
+◎推理电影假戏真做，犯罪剧本吞噬现实
+超单纯名侦探……是真实存在的！
+◎《诡计策划师》续作，更华丽、...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.04</div>
+            <img class="cover" src="../assets/covers/37938899.jpg" alt="《首席女法医1：尸体会说话》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/37938899/" target="_blank" rel="noopener noreferrer">首席女法医1：尸体会说话</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">[美] 帕特丽夏·康薇尔</span>
+                <span class="meta-chip">北京联合出版公司</span>
+                <span class="meta-chip">2026年3月</span>
+                <span class="meta-chip">7.8（243人评价）</span>
+                <span class="meta-chip">综合分 125.47</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>法医推理开山作，法医破案悬疑小说，2026年出版</div><div class="summary">★☆★☆ “法医推理小说”开山作 ★☆★☆
+◎埃德加·爱伦·坡奖（Edgar Allan Poe Awards）：最佳新人奖
+◎英国犯罪作家协会奖（CWA ...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.05</div>
+            <img class="cover" src="../assets/covers/37494224.jpg" alt="《远逝》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/37494224/" target="_blank" rel="noopener noreferrer">远逝</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">郭沛文</span>
+                <span class="meta-chip">中信出版集团</span>
+                <span class="meta-chip">2026年3月</span>
+                <span class="meta-chip">7.7（307人评价）</span>
+                <span class="meta-chip">综合分 125.29</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>2026年新作，聚焦针对老年人的骗局，属悬疑小说，作家郭沛文执笔。</div><div class="summary">【编辑推荐】
+◆“现在针对老年人的骗局太多了，真的太多了！”“每个人都会老，谁都有跟不上时代的时候。”谁在围猎老年人？如果世界跑得太快，谁能保证自己永远不掉...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.06</div>
+            <img class="cover" src="../assets/covers/37870976.jpg" alt="《法老的密室》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/37870976/" target="_blank" rel="noopener noreferrer">法老的密室</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">[日]白川尚史</span>
+                <span class="meta-chip">新星出版社</span>
+                <span class="meta-chip">2026年9月</span>
+                <span class="meta-chip">6.5（179人评价）</span>
+                <span class="meta-chip">综合分 120.55</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>2026年推理新锐获奖作，埃及王陵密室与信仰危机，属本格推理小说。</div><div class="summary">◎第22届“这本推理小说了不起！”大奖获奖作
+推理新锐白川尚史 惊艳登场
+◎王陵密室，亡者复生
+一场信仰危机轰然降临
+日轮之神终将吞噬埃及？！
+------...</div>            </div>
+          </article>
+          <article class="book-card">
+            <div class="rank">No.07</div>
+            <img class="cover" src="../assets/covers/37872620.jpg" alt="《下神》封面" loading="lazy" decoding="async">
+            <div>
+              <h3 class="book-title">
+                <a href="https://book.douban.com/subject/37872620/" target="_blank" rel="noopener noreferrer">下神</a>
+<span class="badge">本周新增</span>              </h3>
+              <div class="meta-line">
+                <span class="meta-chip">陆春吾</span>
+                <span class="meta-chip">中信出版社</span>
+                <span class="meta-chip">2026年5月</span>
+                <span class="meta-chip">7.3（210人评价）</span>
+                <span class="meta-chip">综合分 118.84</span>
+              </div>
+<div class="reason"><strong>AI 推荐：</strong>2026年出版的悬疑小说，孤岛密闭环境与多重悬念交织，推理氛围浓厚。</div><div class="summary">内容简介
+闽乡渔村因地震山崩地陷化为孤岛，这座岛后来被称作“女岛”。
+数十年后，王文龙、高鹏、赵氏兄弟半挟持着“富二代”宋哲来到女岛。一行人刚到，岛上便风雨...</div>            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>本周资讯精选</h2>
+          <div class="section-note">共 8 条</div>
+        </div>
+        <div class="list-grid">
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/murder-on-the-graf-zeppelin-samir-machado-de-machado-review/" target="_blank" rel="noopener noreferrer">Murder on the Graf Zeppelin Review: A Sharp 1933 Locked-Room Mystery in the Clouds</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">书评：《齐柏林伯爵号谋杀案》，1933年飞艇上的密室推理，评分4/5。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/leopold-and-loeb/" target="_blank" rel="noopener noreferrer">Leopold and Loeb: The 1924 “Crime of the Century” That Shaped True Crime, Noir, and Cinema</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">回顾1924年利奥波德与洛布案，及其对真实犯罪、黑色文学与电影的影响。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/pack-rat-acorn-tv-eric-mccormack-mystery-series/" target="_blank" rel="noopener noreferrer">Pack Rat on Acorn TV: Eric McCormack to Star in Agoraphobic Cold-Case Mystery Series</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">Acorn TV新剧《Pack Rat》，埃里克·麦科马克主演恐旷症冷案悬疑剧，2027年首播。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/lisa-scottoline-books-in-order/" target="_blank" rel="noopener noreferrer">Lisa Scottoline Books in Order: Rosato & DiNunzio and the Standalones (2026)</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">丽莎·斯科托琳作品阅读顺序指南，含罗萨托系列、独立惊悚小说及2026年新作。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/clint-eastwood-definitive-guide-crime-mystery-films/" target="_blank" rel="noopener noreferrer">Clint Eastwood: A Definitive Guide to His Greatest Crime and Mystery Films</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">克林特·伊斯特伍德犯罪悬疑电影指南，盘点其生涯15部代表作。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/mistletoe-murders-season-4-hallmark-renewed/" target="_blank" rel="noopener noreferrer">Mistletoe Murders Season 4: Hallmark Renews Sarah Drew Mystery for Expanded 8-Episode Run</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">Hallmark续订《槲寄生谋杀》第四季，扩至8集，2027年首播，莎拉·德鲁回归。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/revisiting-the-spy-who-came-in-from-the-cold-john-le-carre/" target="_blank" rel="noopener noreferrer">Revisiting a Masterpiece: The Spy Who Came in from the Cold by John le Carré (1963)</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary">重读约翰·勒卡雷1963年间谍经典《从寒冷中归来的间谍》，评析其价值与改编电影。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://crimereads.com/my-first-thriller-sara-paretsky/" target="_blank" rel="noopener noreferrer">My First Thriller: Sara Paretsky</a></div>
+            <div class="rss-meta">rss:CrimeReads · 2026-12-21 · 本周新增</div>
+<div class="summary">犯罪小说作家萨拉·帕雷茨基分享其首部惊悚小说的创作经历，回顾祖父作为医生的往事，属于侦探文学动态。</div>          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>新书完整清单</h2>
+          <div class="section-note">前 7 本</div>
+        </div>
+        <div class="list-grid">
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/38374438/" target="_blank" rel="noopener noreferrer">兔子如履薄冰</a></div>
+            <div class="mini-meta">[日] 贵志祐介 · 新星出版社 · 2026年12月 · 8.0（91人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/38494106/" target="_blank" rel="noopener noreferrer">第一步，把理智切碎</a></div>
+            <div class="mini-meta">[日] 浅仓秋成 · 新星出版社 · 2026年10月 · 7.3（278人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/38490281/" target="_blank" rel="noopener noreferrer">诡计总导演</a></div>
+            <div class="mini-meta">[日] 片冈翔 · 新星出版社 · 2026年10月 · 6.7（207人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/37938899/" target="_blank" rel="noopener noreferrer">首席女法医1：尸体会说话</a></div>
+            <div class="mini-meta">[美] 帕特丽夏·康薇尔 · 北京联合出版公司 · 2026年3月 · 7.8（243人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/37494224/" target="_blank" rel="noopener noreferrer">远逝</a></div>
+            <div class="mini-meta">郭沛文 · 中信出版集团 · 2026年3月 · 7.7（307人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/37870976/" target="_blank" rel="noopener noreferrer">法老的密室</a></div>
+            <div class="mini-meta">[日]白川尚史 · 新星出版社 · 2026年9月 · 6.5（179人评价） · 本周新增</div>
+          </article>
+          <article class="mini-card">
+            <div class="mini-title"><a href="https://book.douban.com/subject/37872620/" target="_blank" rel="noopener noreferrer">下神</a></div>
+            <div class="mini-meta">陆春吾 · 中信出版社 · 2026年5月 · 7.3（210人评价） · 本周新增</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>资讯完整清单</h2>
+          <div class="section-note">前 8 条</div>
+        </div>
+        <div class="list-grid">
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/murder-on-the-graf-zeppelin-samir-machado-de-machado-review/" target="_blank" rel="noopener noreferrer">Murder on the Graf Zeppelin Review: A Sharp 1933 Locked-Room Mystery in the Clouds</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>萨米尔·马查多·德·马查多将1933年一次跨大西洋飞艇航行，写成《Murder o》中一部犀利精妙的密室推理小说。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/leopold-and-loeb/" target="_blank" rel="noopener noreferrer">Leopold and Loeb: The 1924 “Crime of the Century” That Shaped True Crime, Noir, and Cinema</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>利奥波德与勒布一案的全部经过，即1924年的“世纪罪案”：博比·弗兰克斯遇害、那副导致……的眼镜</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/pack-rat-acorn-tv-eric-mccormack-mystery-series/" target="_blank" rel="noopener noreferrer">Pack Rat on Acorn TV: Eric McCormack to Star in Agoraphobic Cold-Case Mystery Series</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>Acorn TV 已批准制作《Pack Rat》，这是一部六集冷案悬疑剧，由埃里克·麦科马克主演一名广场恐惧症调查员。</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/lisa-scottoline-books-in-order/" target="_blank" rel="noopener noreferrer">Lisa Scottoline Books in Order: Rosato & DiNunzio and the Standalones (2026)</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>丽莎·斯科托琳的全部作品顺序：罗萨托与合伙人系列、罗萨托与迪农齐奥系列，以及每一部独立悬疑小说</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/clint-eastwood-definitive-guide-crime-mystery-films/" target="_blank" rel="noopener noreferrer">Clint Eastwood: A Definitive Guide to His Greatest Crime and Mystery Films</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>向克林特·伊斯特伍德（1930—2026）致敬，他于2026年12月22日去世，享年96岁：15部必不可少的犯罪与悬疑电影</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/mistletoe-murders-season-4-hallmark-renewed/" target="_blank" rel="noopener noreferrer">Mistletoe Murders Season 4: Hallmark Renews Sarah Drew Mystery for Expanded 8-Episode Run</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>Hallmark Media已续订《槲寄生谋杀案》第四季，并将扩充至八集，于2027年首播，Sarah</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://mysterytribune.com/revisiting-the-spy-who-came-in-from-the-cold-john-le-carre/" target="_blank" rel="noopener noreferrer">Revisiting a Masterpiece: The Spy Who Came in from the Cold by John le Carré (1963)</a></div>
+            <div class="rss-meta">rss:Mystery Tribune · 2026-12-24 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>我们重温约翰·勒卡雷1963年的谍战经典《从寒冷中归来的间谍》：一名在职军情六处官员如何瓦解</div>          </article>
+          <article class="rss-card">
+            <div class="rss-title"><a href="https://crimereads.com/my-first-thriller-sara-paretsky/" target="_blank" rel="noopener noreferrer">My First Thriller: Sara Paretsky</a></div>
+            <div class="rss-meta">rss:CrimeReads · 2026-12-21 · 本周新增</div>
+<div class="summary"><strong>精彩摘录：</strong>萨拉·帕雷茨基的祖父是那种不向付不起费用的病人收费的医生。</div>          </article>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="closing-label">Weekly Note</div>
+        <div class="closing-text">本周新书横跨日系烧脑诡计、法医刑侦与本土悬疑，密室推理和冷案叙事依然是最鲜明的风格标签。</div>
+      </section>
+    </div>
+
+    <footer>
+      <div>本周报由推理资讯周报工具自动生成</div>
+      <div style="margin-top:8px;">
+        <span id="busuanzi_container_page_pv" style="display:none;">
+          本页访问 <span id="busuanzi_value_page_pv"></span> 次
+        </span>
+        <span id="busuanzi_container_site_pv" style="display:none;margin-left:12px;">
+          站点总访问 <span id="busuanzi_value_site_pv"></span> 次
+        </span>
+      </div>
+    </footer>
+  </main>
+  <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+</body>
+</html>
